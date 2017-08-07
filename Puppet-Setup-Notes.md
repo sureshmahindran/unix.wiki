@@ -1,10 +1,9 @@
-PUPPET
-=======
+# PUPPET
 
 Client/Server communication is via https (port 8140)
 
-HOSTS Involved:
-===============
+# HOSTS Involved:
+
 
 Enter this entry on both cliient and master:--
 
@@ -62,7 +61,9 @@ Go back to your puppet master server and check certificate verification requests
   "node1xl6.example.com" (SHA256) E4:5D:9C:5E:3D:3E:9C:F9:98:17:C8:86:55:A0:B8:1A:25:F1:0B:64:FC:31:5B:FE:7A:30:31:B2:1D:8D:C1:0D
 
 [root@masterxl6 ~]# puppet cert sign node1xl6.example.com
+
 Notice: Signed certificate request for node1xl6.example.com
+
 Notice: Removing file Puppet::SSL::CertificateRequest node1xl6.example.com at '/var/lib/puppet/ssl/ca/requests/node1xl6.example.com.pem'
 
 CREATE MANIFEST:
@@ -70,10 +71,9 @@ CREATE MANIFEST:
 /etc/puppet/manifests/site.pp and run below command in the client node
 
 CLIENT:
-=======
+
 #puppet agent -t
 
-=================================================================================
 More Commands:
 =============
 
@@ -89,7 +89,6 @@ To get an overview of all available settings and their values, use the following
 root@puppetmaster# puppet master --configprint all | less
 
 
-================================
 
 Manifest:
 ========
@@ -99,43 +98,4 @@ https://docs.puppet.com/puppet/latest/type.html#user-attribute-shell
 
 http://www.example42.com/tutorials/PuppetTutorial/#slide-0
 
-1. Install a package:
-
-package{ 'packagename':
-	ensure => 'installed',
-	ensure => 'running',
-	}
-
-class webtools{
-	package { 'httpd':
-	ensure =>'running',
-	}
-}
-
-
-
-
-class local_repo{
-	yumrepo { 'local-repo':
-	enabled => 1,
-	descr	=> 'Local repo',
-	baseurl => 'file:///mnt',
-	gpgcheck => 0,
-	}
-	}
-
-
-
-class hostentries{
-	host {'masterxl6.example.com':
-	ensure => 'present',
-	target => '/etc/hosts',
-	ip	=> '192.168.122.20',
-	hostaliases => ['masterx16.example.com','masterxl6'],
-	}
-	}	
-
-
-
-
-
+==Need to be updated....................
